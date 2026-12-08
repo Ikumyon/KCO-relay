@@ -18,16 +18,12 @@ where
 }
 
 /// 二重起動を防止（Linux: Unixドメインソケット IPC 方式）
-/// 既存プロセスが存在する場合は復帰通知を送って false を返す
 pub fn ensure_single_instance() -> bool {
-    // 既存ソケットへの接続確認
     if Path::new(SOCK_PATH).exists() {
         if let Ok(mut stream) = UnixStream::connect(SOCK_PATH) {
-            // 既存プロセスが稼働中 -> 復帰通知を送信して即終了
             let _ = stream.write_all(b"SHOW\n");
             return false;
         } else {
-            // プロセス異常終了後の残骸ソケットを自動クリーンアップ
             let _ = std::fs::remove_file(SOCK_PATH);
         }
     }
@@ -46,7 +42,6 @@ pub fn ensure_single_instance() -> bool {
             let mut guard = LISTENER.lock().unwrap();
             *guard = Some(listener);
 
-            // 多重起動時の復帰要求を受信するバックグラウンドスレッド
             std::thread::spawn(move || {
                 for stream in listener_clone.incoming() {
                     if let Ok(mut s) = stream {
@@ -63,9 +58,9 @@ pub fn ensure_single_instance() -> bool {
     }
 }
 
-/// メインウィンドウを非表示（Linux: 最小化で常駐）
+/// メインウィンドウを非表示（Linux: トレイ常駐時はウィンドウを隠す）
 pub fn hide_to_tray(window: &slint::Window) {
-    window.set_minimized(true);
+    let _ = window.hide();
 }
 
 /// メインウィンドウを表示・復帰
@@ -81,14 +76,17 @@ pub struct TrayHandle {
     _tray: Option<TrayItem>,
 }
 
-pub fn setup_tray<FShow, FQuit>(on_show: FShow, on_quit: FQuit) -> Result<TrayHandle, Box<dyn std::error::Error>>
+pub fn setup_tray<FShow, FQuit>(
+    on_show: FShow,
+    on_quit: FQuit,
+) -> Result<TrayHandle, Box<dyn std::error::Error>>
 where
     FShow: Fn() + Send + Sync + 'static,
     FQuit: Fn() + Send + Sync + 'static,
 {
     let tray = (|| {
         let mut t = TrayItem::new(
-            "KCO Relay Server",
+            "KCO Relay",
             tray_item::IconSource::Resource("audio-x-generic"),
         )
         .ok()?;
@@ -98,8 +96,4 @@ where
     })();
 
     Ok(TrayHandle { _tray: tray })
-}
-/// Linux ではデスクトップ環境ごとのテーマ検出を行わず、ライトテーマを既定にする。
-pub fn system_prefers_dark() -> bool {
-    false
 }

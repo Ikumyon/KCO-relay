@@ -1,36 +1,43 @@
 [package]
 name = "kco-relay"
-version = "0.1.0"
+version = "2.0.0"
 edition = "2021"
 
 [dependencies]
-slint = { version = "1.8", features = ["raw-window-handle-06"] }
+slint = { version = "=1.19.1", default-features = false, features = [
+    "std",
+    "backend-winit",
+    "renderer-software",
+    "accessibility",
+    "compat-1-2",
+    "system-tray",
+] }
 tokio = { version = "1", features = ["full"] }
-axum = { version = "0.7", features = ["tokio"] }
-tower-http = { version = "0.5", features = ["cors"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-chrono = "0.4"
-tray-item = "0.10"
 futures-util = "0.3"
 async-stream = "0.3"
-rusqlite = { version = "0.31", features = ["bundled"] }
-
-[target.'cfg(target_os = "linux")'.dependencies]
-tray-item = { version = "0.10", features = ["ksni"] }
+chrono = "0.4"
+tray-item = "0.10"
 
 [target.'cfg(windows)'.dependencies]
-raw-window-handle = "0.6"
-windows-sys = { version = "0.52", features = [
+windows-sys = { version = "0.59", features = [
     "Win32_Foundation",
-    "Win32_Graphics_Gdi",
+    "Win32_Security",
     "Win32_System_Threading",
-    "Win32_System_Registry",
     "Win32_UI_WindowsAndMessaging",
-    "Win32_UI_HiDpi",
-    "Win32_UI_Shell",
 ] }
+windows = { version = "0.61", features = [
+    "Media_Control",
+    "Foundation",
+    "Foundation_Collections",
+] }
+windows-future = "0.2.1"
 
 [build-dependencies]
-slint-build = "1.8"
-winres = "0.1"
+slint-build = "=1.19.1"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

@@ -1,10 +1,15 @@
 fn main() {
-    slint_build::compile("ui/appwindow.slint").unwrap();
+    let config = slint_build::CompilerConfiguration::new()
+        .with_style("fluent".into());
+    slint_build::compile_with_config("ui/appwindow.slint", config)
+        .expect("Failed to compile Slint UI");
 
-    if std::env::var_os("CARGO_CFG_WINDOWS").is_some() {
-        let mut res = winres::WindowsResource::new();
+    #[cfg(windows)]
+    {
+        println!("cargo:rerun-if-changed=icons/icon.ico");
+        let mut res = winresource::WindowsResource::new();
         res.set_icon("icons/icon.ico");
         res.set_icon_with_id("icons/icon.ico", "tray-default");
-        res.compile().unwrap();
+        res.compile().expect("Failed to compile Windows resources");
     }
 }

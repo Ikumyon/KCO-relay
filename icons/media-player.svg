@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="mp-bg" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="mp-play" x1="9" y1="8" x2="17" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#mp-bg)"/>
+  <circle cx="12" cy="12" r="7" fill="#FFFFFF" fill-opacity="0.18"/>
+  <path d="M10 8.5C10 7.9 10.67 7.54 11.17 7.87L16.42 11.37C16.86 11.67 16.86 12.33 16.42 12.63L11.17 16.13C10.67 16.46 10 16.1 10 15.5V8.5Z" fill="url(#mp-play)"/>
+</svg>

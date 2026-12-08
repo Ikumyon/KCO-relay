@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="mus-grad" x1="4" y1="3" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#mus-grad)"/>
+  <path d="M10 15.5V8.6C10 8.15 10.31 7.76 10.75 7.66L16.75 6.32C17.37 6.18 18 6.66 18 7.3V14" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="8" cy="15.8" r="2.2" fill="#FFFFFF"/>
+  <circle cx="16" cy="14.2" r="2.2" fill="#FFFFFF"/>
+</svg>
