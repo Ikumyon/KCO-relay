@@ -20,7 +20,7 @@ serde_json = "1"
 futures-util = "0.3"
 async-stream = "0.3"
 chrono = "0.4"
-tray-item = "0.10"
+tray-item = { version = "0.10", features = ["ksni"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [
